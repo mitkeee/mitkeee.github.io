@@ -9,8 +9,11 @@ main { position: relative; display: grid; grid-template-columns: 5fr 7fr; min-he
 #list button.on { background: #fff; box-shadow: 0 6px 24px -10px #00000030; } #list.busy button:not(.on) { opacity: .66; } #list.busy button:hover { opacity: 1; }
 #intro { transition: opacity .3s, transform .45s cubic-bezier(.2, .8, .2, 1); padding-right: 24px; } .open #intro { opacity: 0; transform: translateX(-14px); pointer-events: none; visibility: hidden; transition: opacity .2s, transform .3s, visibility 0s .2s; }
 h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; } /* pointing at the name lifts it and sweeps colour through it */
-.name { background: linear-gradient(90deg, #1f5eff, #8a3ffc, #d6246e, #c9520a, #d6246e, #8a3ffc, #1f5eff) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 9s linear infinite; }
-@keyframes flow { to { background-position: 150% 0; } } /* 150% of a 300% wide gradient is exactly one full turn, so the loop has no jump */
+.name { position: relative; white-space: nowrap; } .name .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); user-select: none; }
+/* every letter shows its own part (--x) of one wide gradient, and lifts a moment after the letter before it (--i) */
+.name b { font-weight: inherit; display: inline-block; white-space: pre; background: linear-gradient(90deg, #1f5eff, #8a3ffc, #d6246e, #c9520a, #d6246e, #8a3ffc, #1f5eff) var(--x) 0 / 17.6em 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 9s linear infinite, wave 4s calc(1s + var(--i) * .075s) infinite; }
+@keyframes flow { from { background-position-x: var(--x); } to { background-position-x: calc(var(--x) - 17.6em); } }
+@keyframes wave { 0%, 26%, to { transform: none; animation-timing-function: ease-in-out; } 10% { transform: translateY(-.24em); animation-timing-function: ease-in-out; } 19% { transform: translateY(.05em); animation-timing-function: ease-in-out; } }
 .ds { display: inline-block; cursor: default; transform-origin: 0 80%; background: linear-gradient(90deg, #4b8500, #008a5c 17%, #007f9e 34%, #000 50%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position .8s cubic-bezier(.2, .7, .2, 1), transform .45s cubic-bezier(.3, 1.6, .5, 1); }
 .ds:hover { background-position: 0 0; } .rest { position: relative; left: 0; transition: left .45s cubic-bezier(.3, 1.6, .5, 1); }
 @media (hover: hover) and (min-width: 861px) { .ds:hover { transform: scale(1.14); } .ds:hover + .rest { left: .85em; } }
@@ -30,4 +33,4 @@ canvas { width: 100%; height: 100%; display: block; } #bio { position: absolute;
   .cap h2 { display: block; margin: 4px 0 0; font-size: 1.5rem; }
   #close { display: grid; place-items: center; position: absolute; right: 12px; top: 16px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #0000000f; color: #000; }
 }
-@media (prefers-reduced-motion: reduce) { .sky i, .in .frame, .in .cap, .name { animation: none; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sky i, .in .frame, .in .cap, .name b { animation: none; } * { transition: none !important; } }

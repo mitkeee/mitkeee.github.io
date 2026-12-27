@@ -46,5 +46,9 @@ let sx = null, sy = 0; view.addEventListener('touchstart', e => { const p = e.to
 view.addEventListener('touchend', e => { if (sx === null) return; const p = e.changedTouches[0], dx = Math.abs(p.clientX - sx), dy = Math.abs(p.clientY - sy); sx = null; if (dx > 70 && dx > dy * 2) hide(); }, { passive: true });
 addEventListener('resize', size); document.fonts.ready.then(size);
 (function loop(now) { requestAnimationFrame(loop); const d = Math.min(.05, (now - last) / 1000 || 0); last = now; if (playing && cur) { t += d; paint(); } })(0);
+/* the name, letter by letter; screen readers still get it as one piece */
+{ const n = $('.name'), full = n.textContent, ls = [...full].map((c, i) => { const b = el('b', { textContent: c, ariaHidden: 'true' }); b.style.setProperty('--i', i); return b; });
+  n.replaceChildren(el('span', { className: 'sr', textContent: full }), ...ls);
+  const place = () => { const px = parseFloat(getComputedStyle(n).fontSize); ls.forEach(b => b.style.setProperty('--x', -(b.offsetLeft - ls[0].offsetLeft) / px + 'em')); }; place(); document.fonts.ready.then(place); }
 $('#year').textContent = new Date().getFullYear();
 W.forEach(w => { new Image().src = 'logos/' + w.p[0]; });
