@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miloš Mamić</title>
+<meta name="description" content="Miloš Mamić, data science student at the University of Primorska. Fourteen pieces of work, each with a short animation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Newsreader:opsz,wght@6..72,400..500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+  <ul id="list"></ul>
+  <div id="intro">
+    <h1><span class="name">Miloš Mamić,</span><br>data science student at <a href="https://www.famnit.upr.si/en/" target="_blank" rel="noopener">University of Primorska</a></h1>
+    <p class="links"><button id="about" type="button">About</button><a href="mailto:milos.mamic@upr.si">Email</a><a href="https://www.linkedin.com/in/milos-mamic-b9402a272/" target="_blank" rel="noopener">LinkedIn</a> <a href="Milos-Mamic-CV.pdf" target="_blank" rel="noopener">CV</a></p>
+  </div>
+</main>
+<section id="view" aria-live="polite" hidden>
+  <button id="close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="frame"><canvas id="c" width="1200" height="800"></canvas><div id="bio"></div></div>
+  <div class="cap" id="cap"></div>
+</section>
+<p id="foot"><span>Point at a project to see it move</span> <span>© <span id="year">2026</span></span></p>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
