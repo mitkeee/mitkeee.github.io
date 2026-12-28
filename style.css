@@ -25,12 +25,20 @@ canvas { width: 100%; height: 100%; display: block; } #bio { position: absolute;
 .cap { min-height: 96px; padding: 20px 8px 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 6px 36px; } .in .cap { animation: pop .5s cubic-bezier(.2, .9, .25, 1); } .cap p { margin: 0; } .cap .m { color: #5c5c5c; } .cap a { color: #000; text-underline-offset: .2em; } .cap button { font: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; text-align: left; }
 .cap .at { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; } .at span { text-decoration: underline; text-decoration-color: #0000004d; text-underline-offset: .2em; } .at:hover span { text-decoration-color: currentColor; } .at img { flex: none; object-fit: contain; border-radius: 4px; }
 .cap h2 { display: none; }
+/* the line at the top: the same text twice, moved by exactly one copy, so it never ends */
+#news { position: fixed; z-index: 3; top: 26px; left: 50%; width: min(440px, 100vw - 48px); transform: translateX(-50%); overflow: hidden; font-size: .9375rem; font-weight: 500; line-height: 1.6; -webkit-mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent); }
+#news p { margin: 0; display: flex; width: max-content; animation: news 20s linear infinite; } #news:hover p { animation-play-state: paused; } #news span { white-space: nowrap; }
+#news em { font-style: normal; color: #08773a; margin: 0 28px 0 18px; } #news em::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #12a150; margin-right: 8px; vertical-align: .08em; animation: live 2s ease-out infinite; }
+@keyframes news { to { transform: translateX(-50%); } } @keyframes live { from { box-shadow: 0 0 0 0 #12a15080; } 70%, to { box-shadow: 0 0 0 7px #12a15000; } }
 #close { display: none; } #foot { position: fixed; right: 32px; bottom: 22px; margin: 0; font-size: .875rem; color: #636363; } .copy { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); } .open #foot { display: none; }
 :focus-visible { outline: 2px solid #1f5eff; outline-offset: 2px; }
 @media (max-width: 860px) {
+  #news { position: absolute; top: 24px; } .open #news { display: none; }
   main { display: block; min-height: 0; } #intro { padding: 22vh 24px 0; } #list { width: auto; padding: 16vh 24px 48px; } main { display: flex; flex-direction: column-reverse; align-items: stretch; } #foot { position: relative; right: auto; bottom: auto; padding: 0 24px 28px; text-align: center; } .copy { position: static; transform: none; } #foot > span:first-child { display: none; } #list button { min-height: 56px; }
   #view { touch-action: pan-y pinch-zoom; inset: 0; width: auto; transform: none; padding: 76px 16px 24px; background: #ffffffd9; backdrop-filter: blur(24px); overflow: auto; } .open { overflow: hidden; } .open #intro { opacity: 1; visibility: visible; transform: none; } #view.bio { width: auto; } .bio #bio { max-height: none; } .cols { grid-template-columns: 1fr; } .cap { grid-template-columns: 1fr; font-size: 1.0625rem; gap: 12px; }
   .cap h2 { display: block; margin: 4px 0 0; font-size: 1.5rem; }
   #close { display: grid; place-items: center; position: absolute; right: 12px; top: 16px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #0000000f; color: #000; }
 }
-@media (prefers-reduced-motion: reduce) { .sky i, .in .frame, .in .cap, .name b { animation: none; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sky i, .in .frame, .in .cap, .name b, #news p, #news em::before { animation: none; } #news { width: min(720px, 100vw - 48px); -webkit-mask: none; mask: none; text-align: center; } #news p { width: auto; display: block; } #news span { white-space: normal; } #news span + span { display: none; } * { transition: none !important; } }
+@media (max-height: 690px) { .open #news { display: none; } } /* no room above the film */
+body.open:has(#view.bio) #news { display: none; } /* About is tall and would cover the line */
